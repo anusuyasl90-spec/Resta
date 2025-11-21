@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grant Buffet Page</title>
+    <style>
+         *{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+        }
+        body{
+            font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+        .navbar{
+            background-color:rgb(211, 176, 124);
+            max-width:200%;
+            height:80px;
+            align-items: center;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            font-weight: 400;
+        }
+        .nav-links a{
+        color:white;
+            text-decoration: none;
+            padding:40px;
+            margin:15px;
+            font-size: 25px;
+        }
+        .heading{
+          background-color: #e2d5d5;
+          display:flex;
+          flex:1;
+          flex-direction: row;
+          justify-content: space-between;
+          text-align: center;
+          padding:30px;
+        }
+        .heading h1{
+            color: #181817;
+        }
+        .heading h1 span{
+          color:#b08a4e;
+        }
+        .heading p{
+            color:white;
+        }
+            /* search wrapper */
+    .search-wrapper {
+        padding:10px;
+      width: 1060px;              /* adjust width as needed */
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      gap:5%;
+    }
+
+    /* visual search bar */
+    .search {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid #d0d6dc;
+      border-radius: 28px;
+      padding: 6px 8px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    /* the input: takes available space, left-aligned text */
+    .search input[type="search"] {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      padding: 10px 44px 10px 24px; /* big right padding so icon does not overlap */
+      background: transparent;
+      text-align: left;   
+      width:650px; 
+      padding-left:50px;        /* left align text and placeholder */
+      height:50px;
+      outline: #8d4d4d;
+    }
+
+    /* right-side icon button */
+    .search button.icon-btn {
+      position: absolute;
+      right: 6px;
+      height: 46px;
+      width: 46px;
+      border: none;
+      background: transparent;
+      border-radius: 30%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      width:120px;
+      height:30px;
+    }
+
+    .search button.icon-btn:focus {
+      outline: 2px solid #6ea8fe;
+      outline-offset: 2px;
+    }
+
+    /* optional: hover effect */
+    .search button.icon-btn:hover {
+      background: rgba(0,0,0,0.04);
+    }
+
+    /* small accessible text under the search */
+    .hint {
+      font-size: 13px;
+      color: #666;
+      margin-top: 8px;
+      text-align: center;
+    }
+    .icon{
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        padding:5px;
+        gap:15px;
+    }
+        /* --- Restaurant Header Section --- */
+.restaurant-header {
+    display: flex;
+    background-color: #fff;
+    padding: 20px 5%;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.hero-image {
+    width: 900px; /* Placeholder width for the image */
+    height: 250px;
+    background-color: #555; /* Dark placeholder color */
+    margin-right: 20px;
+    border-radius: 5px;
+}
+.hero-image img{
+
+  width: 150%;
+  height:150%;
+  border:none;
+
+}
+.details-box h1 {
+  margin-top: 20px;
+  margin-left:300px;
+    color: #333;
+    margin-bottom: 5px;
+}
+.details-box p{
+  padding:30px;
+  font-size: 20px;
+  margin-left: 300px;
+  padding-inline: 20px;
+}
+hr{
+  width:600px;
+  margin-left:200px;
+}
+.action-tabs {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    width:500px;
+}
+
+.action-tabs button {
+  font-size: 24px;
+  padding:10px 300px;
+  border:1px solid #333;
+  background-color: #f0f0f0;
+}
+button{
+  padding:10px 20px;
+  border:1px solid #333;
+  background-color: white;
+}
+
+.action-tabs button.active {
+    border-bottom-color:#b08a4e; /* Primary color for active tab */
+    color: #0f0e0e;
+}
+
+/* --- Restaurant Body & Overview (Grid Layout) --- */
+.restaurant-body {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Two columns */
+    gap: 30px;
+    padding: 0 5%;
+    margin-bottom: 20px;
+}
+
+.overview-details, .side-info {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.overview-details h2 {
+  font-size: 30px;
+    color: rgb(19, 18, 18);
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.detail-group {
+    display: flex;
+    justify-content: column;
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px dashed #eee;
+}
+
+.detail-group p{
+    font-weight: bold;
+    width:300px;
+    color: #333;
+}
+
+/* --- Side Info (Address/Map) --- */
+.opening-hours, .address-map {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.google-map-placeholder {
+    width: 100%;
+    height: 200px;
+    background-color: #ccc; /* Map placeholder */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 10px;
+}
+
+.reserve-btn {
+  margin-top: 30px;
+    padding: 10px 30px;
+    background-color: #a00;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 5px;
+}
+.footer {
+  background: #b08a4e;
+  color: white;
+  padding: 40px;
+}
+
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 20px;
+}
+
+.footer-grid h4 {
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.footer-grid p {
+  margin: 5px 0;
+  font-size: 18px;
+}
+
+.bottom {
+  margin-top: 20px;
+  font-family: 40px;
+  width:1200px;
+  display: flex;
+  justify-content: space-between;
+  color: #f7f4f4;
+  height:200px;
+}
+.bottom p{
+  font-size: 20px;
+}
+.contact{
+  display:flex;
+  flex-direction: row;
+  justify-content: space-between;
+  background-color: #131312;
+  padding:40px;
+  height:300px;
+  width:100%;
+}
+.contact p{
+  text-align: center;
+  align-items:center;
+
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="nav-links">
+                <a href="Home Page.html">Home</a>
+                <a href="Reservation Table.html">Reservation</a>
+                <a href="Blog.html">Blog</a>
+                <a href="About us.html">About us</a>
+                <a href="Contact us.html">Contact us</a>
+                <a href="Help.html">Help</a>
+            </div>
+        </div>
+    </header>
+        <section class="heading">
+            <div>
+        <h1><span>Book</span>mytable</h1>
+        <p>Never wait for your meal</p>
+        </div>
+          <div class="search-wrapper">
+    <form id="searchForm" class="search" role="search" aria-label="Site search">
+      <input
+        id="q"
+        type="search"
+        name="q"
+        placeholder="Search here..."
+        aria-label="Search"
+        autocomplete="off"
+      />
+      <button class="icon-btn" type="submit" aria-label="Submit search">
+        <!-- simple SVG search icon -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </form>
+
+  <script>
+    // Basic JS: handle submit and show the search term (replace with your logic)
+    const form = document.getElementById('searchForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = document.getElementById('q').value.trim();
+      if (!q) {
+        // optional: focus back on input
+        document.getElementById('q').focus();
+        return;
+      }
+      // Example action: show an alert (replace this with navigation or fetch)
+      alert('Search for: ' + q);
+      // Example: window.location.href = `/search?q=${encodeURIComponent(q)}`;
+    });
+  </script>
+  <div class="icon">
+    <img src="bell icon.jpg" alt="" width="40px" height="30px">
+    <img src="headset.png" alt="" width="40px" height="30px">
+    <img src="brown heart.jpg" alt="" width="40px" height="30px">
+  </div>
+<div>
+  <img src="pic15.png" width="50px">
+</div>
+</div>
+</section>
+    <main class="restaurant-page">
+
+        <section class="restaurant-header">
+            <div class="hero-image">
+              <img src="pic16.png" width="700">
+                </div>
+            <div class="details-box">
+                <h1>Grant Buffet</h1>
+                <p>Upper Ground Floor, East Court, Phoenix Market City, Velan nagar, Chennai...</p><br><br>
+                <hr>
+                <p>North Indian, Moghlai, Italian, BBQ</p>
+                <p>Cost for two: **Rs.1000**</p>
+                <div class="action-tabs">
+                    <button class="active">Overview Restaurant</button>
+                    <button>Menu Card</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="restaurant-body">
+            <div class="overview-details">
+                <h2>Grant Buffet Overview</h2>
+                <div class="detail-group">
+                    <p>Phone Number</p>
+                    <p>09883863923</p>
+                </div>
+                <div class="detail-group">
+                    <p>Cuisines</p>
+                    <p>North Indian, Moghlai, Italian, BBQ</p>
+                </div>
+                <div class="detail-group">
+                    <p>Average Cost</p>
+                    <p>1000 for two peoples (approx.)</p>
+                </div>
+                <div class="detail-group">
+                    <p>Famous for</p>
+                    <p>Decor, Live Music, Live Grill, Mutton Roganjosh, Naan, Dahi Vada, Salads, Kurfi, Chicken Tikka</p>
+                </div>
+            </div>
+
+            <aside class="side-info">
+                <div class="opening-hours">
+                    <p>Opening hours</p>
+                    <p>12noon - 3pm, 7pm - 11pm</p>
+                </div>
+                <div class="address-map">
+                    <p>Address</p>
+                    <p>Upper Ground Floor, East Court, Phoenix Market City, Velan nagar, Chennai - 620068</p>
+                    <br><br><br>
+                    <div class="google-map">
+                      <img src="google-map.avif" width="300">
+                      <div class="centered-content">
+                              <p>📞 (123) 8940-985498</p>
+      <p>📧 Info@Bookmytable.com</p>
+      <p>📍 Chennai 54375387</p>
+
+                      </div>
+                      
+                    <button class="reserve-btn">Reserve Now</button>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+    </main>
+    <footer class="footer">
+
+  <div class="footer-grid">
+
+    <div>
+      <h4>Company</h4>
+      <p>About Us</p>
+      <p>Contact Us</p>
+      <p>Customer Reviews</p>
+      <p>Add Your Restaurant</p>
+    </div>
+
+    <div>
+      <h4>Policy Info</h4>
+      <p>Terms & Conditions</p>
+      <p>Cookies Policy</p>
+      <p>Cancellation Policy</p>
+      <p>Privacy Policy</p>
+    </div>
+
+    <div>
+      <h4>Cities</h4>
+      <p>Chennai</p>
+      <p>Bangalore</p>
+      <p>Hyderabad</p>
+      <p>Mumbai</p>
+    </div>
+
+    <div>
+      <h4>Help</h4>
+      <p>Booking Status</p>
+      <p>Add Restaurant</p>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="bottom">
+    <p>Restaurent in chennai.<br>Restaurant in Pune</p>
+    <p>Restaurant in Bangalore<br>Restaurant in Kolkata</p>
+    <p>Restaurent in Hyderabad<br>Restaurent in Mumbai</p>
+    </div>
+
+
+
+
+
+
+
+    <hr>
+    <div class="contact">
+     <p> @2025Book My Table.co.in All rights reserved.<br><br><br>
+     <img src="fb.png" alt="" width="30" height="30" padding="100px">
+     <img src="twit.png" alt="" width="30" height="30">
+     <img src="insta.avif" alt="" width="30" height="30"></p><br><br>
+
+<div>
+      <p>📞 (123) 8940-985498</p>
+      <p>📧 Info@Bookmytable.com</p>
+      <p>📍 Chennai 54375387</p>
+    </div>
+    </div>
+
+</footer>
+<script>
+document.querySelector('.sub-btn').addEventListener('click', () => {
+  alert("Subscribed Successfully!");
+});
+</script>
+</body>
+</html>

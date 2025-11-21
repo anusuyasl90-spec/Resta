@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+        }
+        body{
+            font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+        .navbar{
+            background-color:rgb(211, 176, 124);
+            max-width:200%;
+            height:80px;
+            align-items: center;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            font-weight: 400;
+        }
+        .nav-links a{
+        color:white;
+            text-decoration: none;
+            padding:40px;
+            margin:15px;
+            font-size: 25px;
+        }
+        .heading{
+          background-color: #e2d5d5;
+          display:flex;
+          flex:1;
+          flex-direction: row;
+          justify-content: space-between;
+          text-align: center;
+          padding:30px;
+        }
+        .heading h1{
+            color: #181817;
+        }
+        .heading h1 span{
+          color:#b08a4e;
+        }
+        .heading p{
+            color:white;
+        }
+            /* search wrapper */
+    .search-wrapper {
+        padding:10px;
+      width: 1060px;              /* adjust width as needed */
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      gap:5%;
+    }
+
+    /* visual search bar */
+    .search {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid #d0d6dc;
+      border-radius: 28px;
+      padding: 6px 8px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+
+    /* the input: takes available space, left-aligned text */
+    .search input[type="search"] {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      padding: 10px 44px 10px 24px; /* big right padding so icon does not overlap */
+      background: transparent;
+      text-align: left;   
+      width:650px; 
+      padding-left:50px;        /* left align text and placeholder */
+      height:50px;
+      outline: #8d4d4d;
+    }
+
+    /* right-side icon button */
+    .search button.icon-btn {
+      position: absolute;
+      right: 6px;
+      height: 46px;
+      width: 46px;
+      border: none;
+      background: transparent;
+      border-radius: 30%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      width:120px;
+      height:30px;
+    }
+
+    .search button.icon-btn:focus {
+      outline: 2px solid #6ea8fe;
+      outline-offset: 2px;
+    }
+
+    /* optional: hover effect */
+    .search button.icon-btn:hover {
+      background: rgba(0,0,0,0.04);
+    }
+
+    /* small accessible text under the search */
+    .hint {
+      font-size: 13px;
+      color: #666;
+      margin-top: 8px;
+      text-align: center;
+    }
+    .icon{
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        padding:5px;
+        gap:15px;
+    }
+    .contact-container {
+  background: #f4e8d8;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.contact-container h2 {
+  margin-bottom: 30px;
+}
+
+.contact-box {
+  width: 80%;
+  margin: auto;
+  padding: 30px;
+  background: white;
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.contact-box label {
+  font-size: 25px;
+}
+
+.contact-box input,
+.contact-box textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 7px;
+  border: 1px solid #d9c9a0;
+  margin-bottom: 20px;
+}
+
+.form-left, .form-right {
+  width: 35%;
+}
+
+textarea {
+  height: 150px;
+}
+
+.submit-btn {
+  width: 150px;
+  padding: 20px;
+  background: #c0a369;
+  border: none;
+  font-size: 24px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+.contact-img-section img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+/* FOOTER */
+.footer {
+  background: #b08a4e;
+  color: white;
+  padding: 40px;
+}
+
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 20px;
+}
+
+.footer-grid h4 {
+  margin-bottom: 10px;
+  font-size: 24px;
+}
+
+.footer-grid p {
+  margin: 5px 0;
+  font-size: 18px;
+}
+
+.bottom {
+  margin-top: 20px;
+  font-family: 40px;
+  width:1200px;
+  display: flex;
+  justify-content: space-between;
+  color: #f7f4f4;
+  height:200px;
+}
+.bottom p{
+  font-size: 20px;
+}
+.contact{
+  display:flex;
+  flex-direction: row;
+  justify-content: space-between;
+  background-color: #131312;
+  padding:40px;
+  height:300px;
+  width:100%;
+}
+.contact p{
+  text-align: center;
+  align-items:center;
+
+}
+
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Reservation</a>
+                <a href="#">Blog</a>
+                <a href="#">About us</a>
+                <a href="#">Contact us</a>
+                <a href="#">Help</a>
+            </div>
+        </div>
+    </header>
+        <section class="heading">
+            <div>
+        <h1><span>Book</span>mytable</h1>
+        <p>Never wait for your meal</p>
+        </div>
+          <div class="search-wrapper">
+    <form id="searchForm" class="search" role="search" aria-label="Site search">
+      <input
+        id="q"
+        type="search"
+        name="q"
+        placeholder="Search here..."
+        aria-label="Search"
+        autocomplete="off"
+      />
+      <button class="icon-btn" type="submit" aria-label="Submit search">
+        <!-- simple SVG search icon -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </form>
+
+  <script>
+    // Basic JS: handle submit and show the search term (replace with your logic)
+    const form = document.getElementById('searchForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = document.getElementById('q').value.trim();
+      if (!q) {
+        // optional: focus back on input
+        document.getElementById('q').focus();
+        return;
+      }
+      // Example action: show an alert (replace this with navigation or fetch)
+      alert('Search for: ' + q);
+      // Example: window.location.href = `/search?q=${encodeURIComponent(q)}`;
+    });
+  </script>
+  <div class="icon">
+    <img src="bell icon.jpg" alt="" width="40px" height="30px">
+    <img src="headset.png" alt="" width="40px" height="30px">
+    <img src="brown heart.jpg" alt="" width="40px" height="30px">
+  </div>
+<div>
+  <img src="pic15.png" width="50px">
+</div>
+</div>
+</section>
+<!-- CONTACT FORM -->
+<section class="contact-container">
+  <h2>Contact Us <img src="headset.png" alt="" width="30"> </h2>
+
+  <div class="contact-box">
+
+    <div class="form-left">
+        <br><br>
+      <label>Name</label>
+      <br><br>
+      <input type="text">
+
+      <label>Mobile number</label>
+      <br><br><br>
+      <input type="text">
+
+      <h3>Customer Support</h3>
+      <br><br>
+      <p>📞 Helpline Number : <b>+91 98765 43210</b></p>
+      <br><br>
+    </div>
+
+    <div class="form-right">
+        <br><br>
+      <label>Email ID</label>
+      <br><br>
+      <input type="email">
+
+      <label>Message for Query</label>
+      <br><br>
+      <textarea></textarea>
+<br><br>
+      <button class="submit-btn">Submit</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT IMAGE -->
+<section class="contact-img-section">
+  <img src="pic12.png" alt="" width="400">
+</section>
+    <script>
+console.log("Contact page loaded");
+</script>
+<!-- FOOTER -->
+<footer class="footer">
+
+  <div class="footer-grid">
+
+    <div>
+      <h4>Company</h4>
+      <p>About Us</p>
+      <p>Contact Us</p>
+      <p>Customer Reviews</p>
+      <p>Add Your Restaurant</p>
+    </div>
+
+    <div>
+      <h4>Policy Info</h4>
+      <p>Terms & Conditions</p>
+      <p>Cookies Policy</p>
+      <p>Cancellation Policy</p>
+      <p>Privacy Policy</p>
+    </div>
+
+    <div>
+      <h4>Cities</h4>
+      <p>Chennai</p>
+      <p>Bangalore</p>
+      <p>Hyderabad</p>
+      <p>Mumbai</p>
+    </div>
+
+    <div>
+      <h4>Help</h4>
+      <p>Booking Status</p>
+      <p>Add Restaurant</p>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="bottom">
+    <p>Restaurent in chennai.<br>Restaurant in Pune</p>
+    <p>Restaurant in Bangalore<br>Restaurant in Kolkata</p>
+    <p>Restaurent in Hyderabad<br>Restaurent in Mumbai</p>
+    </div>
+
+
+
+
+
+
+
+    <hr>
+    <div class="contact">
+     <p> @2025Book My Table.co.in All rights reserved.<br><br><br>
+     <img src="fb.png" alt="" width="30" height="30" padding="100px">
+     <img src="twit.png" alt="" width="30" height="30">
+     <img src="insta.avif" alt="" width="30" height="30"></p><br><br>
+
+<div>
+      <p>📞 (123) 8940-985498</p>
+      <p>📧 Info@Bookmytable.com</p>
+      <p>📍 Chennai 54375387</p>
+    </div>
+    </div>
+
+</footer>
+<script>
+document.querySelector('.sub-btn').addEventListener('click', () => {
+  alert("Subscribed Successfully!");
+});
+</script>
+
+</body>
+</html>
